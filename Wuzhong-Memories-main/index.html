@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"
+  ><head
+    ><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title
+      >襄阳五中 · 2021 级一班 · 新民楼</title
+    ><link rel="icon" href="data:," /><link rel="stylesheet" href="./src/ui/campus.css" /></head
+  ><body>
+    <canvas id="v" aria-label="襄阳五中三维校园，点击进入鼠标漫游"></canvas>
+    <header
+      ><aside class="brand"
+        ><svg
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 30h32M5 27V14h26v13M3 14h30L22 9V6H14v3L3 14ZM10 27v-9m16 9v-9M14 27v-6a4 4 0 0 1 8 0v6M18 5V2"
+          /></svg
+        >襄阳五中</aside
+      ><select id="loc" aria-label="选择位置"></select
+      ><i></i
+      ><nav aria-label="视角模式"
+        ><button id="walk" title="第一人称步行，可按 F 切换飞行">步行</button
+        ><button id="fly" title="自由飞行，Q 下降，E 上升">飞行</button
+        ><button id="orbit" title="拖动环视，右键平移">环视</button></nav
+      ><button id="cohort" title="2021 级师友录 · N" aria-haspopup="dialog"
+        ><svg
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        >
+          <circle cx="9" cy="8.5" r="3.6" />
+          <path
+            d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M16 5.25a3.5 3.5 0 0 1 0 6.5M17.5 14.5q4 1 4 5.5"
+          /></svg
+        >师友录</button
+      ><button id="sun">夕阳</button><button id="photos">高清图</button
+      ><button id="hide" title="隐藏界面 (H)">隐藏</button></header
+    >
+    <footer
+      ><canvas width="316" height="362" id="map" title="点击地图切换到校园俯视"></canvas><i></i
+      ><div id="note" tabindex="0" role="button"></div
+      ><div id="actions"
+        ><button id="classroom">回一班</button><span></span
+        ><button id="home"
+          ><svg viewBox="0 0 24 24" stroke="currentColor" fill="none">
+            <path d="M3 20V5l6 2 6-3 6 2v15l-6-2-6 3-6-2ZM9 7v15M15 4v15" stroke-linejoin="round" /></svg
+          >校园全景</button
+        ></div
+      ></footer
+    >
+    <button id="show">显示</button>
+    <div id="dot"></div><div id="escape"></div><div id="pad"><div id="knob"></div></div>
+
+    <button id="speaker" hidden></button>
+    <section id="talkbox" hidden aria-live="polite">
+      <div id="talkhead"
+        ><b id="who"></b><span id="what"></span><span class="fiction">剧情创作</span
+        ><button id="endTalk" aria-label="结束交流" title="结束交流">×</button></div
+      >
+      <div id="prompt"></div><div id="answers"></div>
+    </section>
+    <dialog id="book" aria-labelledby="bookHeading">
+      <div id="bookTitle"
+        ><h2 id="bookHeading">2021 级师友录</h2><span id="bookProgress"></span
+        ><button id="closeBook" aria-label="关闭师友录">×</button></div
+      >
+      <div id="bookBody">
+        <div id="tabs"
+          ><button id="myClass" aria-pressed="true">一班</button
+          ><button id="myGrade" aria-pressed="false">年级组</button
+          ><button id="toClass" title="回到一班">新民楼 · 5F 西北角 ↗</button></div
+        >
+        <div id="portraits">
+          <div id="cards"></div>
+          <p>点头像去见面，按 T 或点击姓名交谈。下方可找其他同学，他们会往返于教室和阳台。</p>
+          <div id="breakTime" aria-label="课间找同学"
+            ><button id="toSunset">五楼阳台 · 看夕阳</button></div
+          >
+        </div>
+        <div id="grade" hidden>
+          <div id="people"></div>
+          <p>选择老师前往，按 T 或点击姓名交谈。</p>
+        </div>
+
+        <div id="settings"
+          >校园平面 <button id="scale1">原比例</button><button id="scale2">加宽 12%</button
+          ><label><input id="extras" type="checkbox" checked />背景同学</label></div
+        >
+        <details
+          ><summary>人物设定与资料来源</summary>
+          一班师生、校园合照与课间活动参考了两版漫游中的照片、模型和回忆。座次、路线、对话和合影为场景演绎。年级组七位教师的姓名及任教信息参考学校公开报道。<br />
+          <a
+            href="https://mp.weixin.qq.com/s?__biz=MzU1MjA3NDQwNw==&amp;mid=2247517492&amp;idx=1&amp;sn=1ebbef526d079009e5654db5d2405566"
+            target="_blank"
+            rel="noopener noreferrer"
+            >襄阳五中举行2024届高考百日冲刺誓师大会</a
+          ><br />
+          <a
+            href="https://mp.weixin.qq.com/s?__biz=MzU1MjA3NDQwNw==&amp;mid=2247529120&amp;idx=1&amp;sn=e90b2ec98831b4a9d5667f30ef577a8a"
+            target="_blank"
+            rel="noopener noreferrer"
+            >襄阳五中2024年高考优秀班级风采展</a
+          >
+        </details>
+      </div>
+    </dialog>
+
+    <dialog id="album" aria-label="一班合影"
+      ><canvas id="print"></canvas
+      ><div
+        ><button id="backBook">返回师友录</button
+        ><a id="savePrint" download="襄阳五中_2021级一班合影.png">保存合影</a></div
+      ></dialog
+    >
+    <dialog id="gallery"
+      ><img id="photo" alt="校园渲染图" /><div
+        ><button id="prev">‹ 上一张</button> <span id="caption"></span>
+        <button id="next">下一张 ›</button> <button id="back">返回漫游</button></div
+      ></dialog
+    >
+
+    <div id="fallback"
+      >当前设备无法显示三维场景，可浏览内置图集。<br /><button
+        onclick="document.getElementById('photos').click()"
+        >打开校园图集</button
+      ></div
+    >
+    <div id="loading">襄阳五中 · 2021 级一班<br /><small>新民楼 · 五楼西北角</small></div>
+    <script type="module" src="./src/main.ts"></script></body
+></html>
